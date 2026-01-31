@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Penjadwalan Mata Kuliah dengan Backtracking</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistem Penjadwalan Mata Kuliah</h1>
+        </header>
+        
+        <div class="content">
+            <div class="input-section">
+                <h2 class="section-title">Input Data Mata Kuliah</h2>
+                
+                <div class="form-group">
+                    <label for="courseName">Nama Mata Kuliah</label>
+                    <input type="text" id="courseName" placeholder="Contoh: METOPEN">
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseCode">Kode Mata Kuliah</label>
+                    <input type="text" id="courseCode" placeholder="Contoh: CW/BW 12345678">
+                </div>
+                
+                <div class="form-group">
+                    <label for="daySelect">Hari Perkuliahan</label>
+                    <select id="daySelect">
+                        <option value="Senin">Senin</option>
+                        <option value="Selasa">Selasa</option>
+                        <option value="Rabu">Rabu</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="timeSelect">Waktu Perkuliahan (Jam)</label>
+                    <select id="timeSelect">
+                        <option value="1">07:00 - 08:40</option>
+                        <option value="2">08:50 - 10:30</option>
+                        <option value="3">10:40 - 12:20</option>
+                        <option value="4">13:00 - 14:40</option>
+                        <option value="5">14:50 - 16:30</option>
+                        <option value="6">16:40 - 18:20</option>
+                    
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="roomSelect">Ruangan</label>
+                    <input type="text" id="roomSelect" placeholder="Contoh: 3.1">
+                </div>
+                
+                <button class="btn" id="addCourseBtn">Tambah Mata Kuliah</button>
+                <button class="btn btn-reset" id="resetBtn">Reset Semua</button>
+                
+                <div class="form-group">
+                    <h3>Daftar Mata Kuliah</h3>
+                    <div class="course-list" id="courseList">
+                        <!-- Daftar mata kuliah akan muncul di sini -->
+                    </div>
+                </div>
+                
+                <button class="btn" id="generateScheduleBtn">Generate Jadwal</button>
+                
+                <div class="algorithm-info">
+                    <h3>Algoritma Backtracking</h3>
+                    <p>Algoritma backtracking digunakan untuk menyusun jadwal dengan mencoba semua kemungkinan penempatan mata kuliah. Jika ditemukan bentrok (konflik jadwal), algoritma akan mundur (backtrack) dan mencoba kemungkinan lain sampai ditemukan solusi yang optimal tanpa bentrok.</p>
+                </div>
+            </div>
+            
+            <div class="output-section">
+                <h2 class="section-title">Jadwal Mata Kuliah </h2>
+                
+                <div id="statusMessage" class="status info">
+                    Tambahkan mata kuliah terlebih dahulu, lalu klik "Generate Jadwal"
+                </div>
+                
+                <!-- Indikator hari -->
+                <div class="day-indicator" id="dayIndicator">
+                    <span>Senin</span>
+                    <span>Selasa</span>
+                    <span>Rabu</span>
+                </div>
+                
+                <!-- Container untuk tabel dengan scroll -->
+                <div class="schedule-container" id="scheduleContainer">
+                    <table class="schedule-table" id="scheduleTable">
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Senin</th>
+                                <th>Selasa</th>
+                                <th>Rabu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody">
+                            <!-- Jadwal akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Tombol kontrol scroll (diubah fungsinya untuk 3 hari) -->
+                <div class="scroll-controls">
+                    <button class="scroll-btn" id="scrollLeftBtn">◀ Geser Kiri</button>
+                    <button class="scroll-btn" id="scrollTodayBtn">Hari Ini</button>
+                    <button class="scroll-btn" id="scrollRightBtn">Geser Kanan ▶</button>
+                </div>
+                
+                <p class="scroll-hint">Geser tabel jika perlu melihat lebih detail</p>
+                
+                <div class="algorithm-info">
+                    <h3>Penjelasan Solusi</h3>
+                    <p>Setelah menekan tombol "Generate Jadwal", sistem akan menjalankan algoritma backtracking untuk menemukan penjadwalan yang optimal. Warna pada setiap slot mewakili mata kuliah yang berbeda. Jika ada mata kuliah yang tidak bisa dijadwalkan, akan muncul pesan error.</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="web.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(to right, #2c3e50, #4a6491);
+    color: white;
+    padding: 25px 30px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.input-section, .output-section {
+    padding: 25px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.input-section {
+    border-right: 1px solid #eee;
+    background-color: #f9fafc;
+}
+
+.section-title {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4a6491;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4a6491;
+}
+
+.btn {
+    display: inline-block;
+    background: #4a6491;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background: #2c3e50;
+    transform: translateY(-2px);
+}
+
+.btn-reset {
+    background: #e74c3c;
+    margin-left: 10px;
+}
+
+.btn-reset:hover {
+    background: #c0392b;
+}
+
+.course-list {
+    margin-top: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.course-item {
+    background: white;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border-left: 4px solid #4a6491;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+.course-item span {
+    display: inline-block;
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.course-item button {
+    float: right;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Container untuk tabel dengan scroll */
+.schedule-container {
+    width: 100%;
+    margin-top: 20px;
+    overflow-x: auto;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.scroll-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.scroll-btn {
+    background: #4a6491;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.scroll-btn:hover {
+    background: #2c3e50;
+}
+
+.scroll-btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Untuk 3 hari, tabel tidak perlu terlalu lebar */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px; /* Lebih kecil karena hanya 3 hari */
+}
+
+.schedule-table th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-width: 180px; /* Lebih lebar untuk konten yang lebih baik */
+}
+
+.schedule-table th:first-child {
+    min-width: 120px; /* Lebar kolom waktu lebih kecil */
+    position: sticky;
+    left: 0;
+    z-index: 20;
+    background-color: #1a252f;
+}
+
+.schedule-table td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+    vertical-align: top;
+    min-width: 180px; /* Lebih lebar untuk konten yang lebih baik */
+}
+
+.schedule-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background-color: #34495e;
+    color: white;
+    font-weight: 600;
+    min-width: 120px;
+}
+
+.schedule-table tr:nth-child(even) td:not(:first-child) {
+    background-color: #f8f9fa;
+}
+
+.course-slot {
+    background-color: #4a6491;
+    color: white;
+    padding: 10px 8px;
+    margin: 5px 0;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.course-slot:hover {
+    transform: scale(1.02);
+}
+
+.time-cell {
+    background-color: #34495e;
+    color: white;
+    font-weight: 600;
+}
+
+.day-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.day-indicator span {
+    font-weight: 600;
+    color: #2c3e50;
+    flex: 1;
+    text-align: center;
+}
+
+.current-day {
+    color: #e74c3c !important;
+    font-weight: 700 !important;
+}
+
+.algorithm-info {
+    background-color: #f1f8ff;
+    border-left: 4px solid #4a6491;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 0 5px 5px 0;
+}
+
+.algorithm-info h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.status {
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status.info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Indikator scroll untuk perangkat mobile */
+.scroll-hint {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column;
+    }
+    
+    .input-section {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .scroll-hint {
+        display: block;
+    }
+    
+    .schedule-table th, 
+    .schedule-table td {
+        min-width: 150px;
+    }
+    
+    .schedule-table th:first-child,
+    .schedule-table td:first-child {
+        min-width: 100px;
+    }
+    
+    .day-indicator span {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .schedule-table th, 
+    .schedule-table td {
+        padding: 10px 5px;
+        min-width: 130px;
+    }
+    
+    .schedule-table th:first-child,
+    .schedule-table td:first-child {
+        min-width: 90px;
+    }
+    
+    .course-slot {
+        font-size: 0.8rem;
+        padding: 6px 3px;
+    }
+    
+    .scroll-controls {
+        flex-wrap: wrap;
+    }
+    
+    .scroll-btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .day-indicator span {
+        font-size: 0.8rem;
+    }
+}
+
+/* Menyembunyikan scroll horizontal jika tidak diperlukan */
+.no-scroll-needed {
+    overflow-x: hidden !important;
+}
+
+.no-scroll-needed .schedule-table {
+    min-width: auto !important;
+    width: 100% !important;
+}

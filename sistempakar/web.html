@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pakar - Diagnosis Asam Lambung</title>
+    <link rel="stylesheet" href="web.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-stethoscope"></i> Sistem Pakar Diagnosis Asam Lambung</h1>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="diagnosis-section">
+                    <h2><i class="fas fa-clipboard-check"></i> Diagnosis Gejala</h2>
+                    <div id="symptoms-list" class="symptoms-container">
+                        <!-- Gejala akan di-load dari JavaScript -->
+                    </div>
+                    <button id="diagnose-btn" class="btn-diagnose">
+                        <i class="fas fa-search"></i> Mulai Diagnosis
+                    </button>
+                    <button id="reset-btn" class="btn-reset">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <div class="explanation-section">
+                    <h3><i class="fas fa-info-circle"></i> Metode Forward Chaining</h3>
+                    <p>Sistem menggunakan metode <strong>Forward Chaining</strong> dimana:</p>
+                    <ul>
+                        <li>Input: Gejala yang dialami pasien</li>
+                        <li>Proses: Mencocokkan gejala dengan aturan (rules) dalam basis pengetahuan</li>
+                        <li>Output: Diagnosis dan rekomendasi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="result-section">
+                    <h2><i class="fas fa-file-medical"></i> Hasil Diagnosis</h2>
+                    <div id="result-container" class="result-container">
+                        <div class="initial-message">
+                            <i class="fas fa-heartbeat"></i>
+                            <p>Pilih gejala yang Anda alami, lalu klik "Mulai Diagnosis"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rules-section">
+                    <h3><i class="fas fa-book-medical"></i> Basis Pengetahuan</h3>
+                    <div id="rules-display">
+                        <!-- Aturan akan ditampilkan di sini -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="inference-process">
+            <h3><i class="fas fa-cogs"></i> Proses Inferensi</h3>
+            <div id="inference-steps"></div>
+        </div>
+
+        <footer>
+            <p>Sistem Pakar Asam Lambung &copy; 2026 | Metode Forward Chaining</p>
+        </footer>
+    </div>
+
+    <script src="web.js"></script>
+</body>
+</html>
